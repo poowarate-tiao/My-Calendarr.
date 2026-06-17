@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Calendarr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <i class="ti ti-sun-2 brand-icon" aria-hidden="true"></i>
+      <h1 class="brand-title">My Calendarr<span class="brand-dot">.</span></h1>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="searchBtn" class="icon-btn" aria-label="ค้นหา" title="ค้นหา">
+        <i class="ti ti-search" aria-hidden="true"></i>
+      </button>
+      <button id="themeToggle" class="icon-btn theme-btn" aria-label="สลับโหมดมืด/สว่าง" title="สลับโหมดมืด/สว่าง">
+        <i class="ti ti-sun-filled theme-icon-sun" aria-hidden="true"></i>
+        <i class="ti ti-moon-stars theme-icon-moon" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <section class="status-bar">
+    <div class="status-item status-date">
+      <i class="ti ti-calendar-event" aria-hidden="true"></i>
+      <span id="todayLabel">—</span>
+    </div>
+    <div class="status-item status-clock">
+      <i class="ti ti-clock" aria-hidden="true"></i>
+      <span id="clockLabel">--:--:--</span>
+    </div>
+    <div class="status-item status-weather" id="weatherItem" tabindex="0">
+      <i class="ti ti-cloud" aria-hidden="true" id="weatherIcon"></i>
+      <span id="weatherLabel">กำลังโหลด…</span>
+    </div>
+  </section>
+
+  <main class="layout">
+
+    <section class="card calendar-card">
+      <div class="calendar-nav">
+        <button id="prevMonth" class="icon-btn" aria-label="เดือนก่อนหน้า">
+          <i class="ti ti-chevron-left" aria-hidden="true"></i>
+        </button>
+        <div class="month-label-wrap">
+          <h2 id="monthLabel" class="month-label"></h2>
+          <button id="todayBtn" class="link-btn">วันนี้</button>
+        </div>
+        <button id="nextMonth" class="icon-btn" aria-label="เดือนถัดไป">
+          <i class="ti ti-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="legend-swatch swatch-morning"></span>เวรเช้า</span>
+        <span class="legend-item"><span class="legend-swatch swatch-afternoon"></span>เวรบ่าย</span>
+        <span class="legend-item"><span class="legend-swatch swatch-holiday"></span>วันหยุดราชการ/สากล</span>
+        <span class="legend-item"><span class="legend-swatch swatch-weekend"></span>เสาร์-อาทิตย์</span>
+        <button class="info-btn" id="helpBtn" aria-label="วิธีใช้งาน" title="วิธีใช้งาน">
+          <i class="ti ti-info-circle" aria-hidden="true"></i>
+        </button>
+        <button class="link-btn danger-link clear-month-btn" id="clearMonthBtn">
+          <i class="ti ti-trash" aria-hidden="true"></i> ล้างข้อมูลเดือนนี้
+        </button>
+      </div>
+
+      <div class="weekday-row" id="weekdayRow"></div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </section>
+
+    <section class="card schedule-card">
+      <div class="card-heading">
+        <i class="ti ti-list-check" aria-hidden="true"></i>
+        <h2>ตาราง Schedule — สิ่งที่ต้องทำ</h2>
+      </div>
+      <div class="priority-legend">
+        <span class="priority-chip priority-red">ทำทันที</span>
+        <span class="priority-chip priority-blue">ทำตามแผน</span>
+        <span class="priority-chip priority-yellow">ทำตอนว่าง/ให้คนอื่นช่วย</span>
+        <span class="priority-chip priority-green">ทำทีหลัง</span>
+      </div>
+      <div class="table-scroll">
+        <table class="summary-table schedule-table" id="scheduleTable">
+          <thead>
+            <tr>
+              <th class="col-date">วันที่</th>
+              <th class="col-time">เวลา</th>
+              <th class="col-note">รายการ</th>
+              <th class="col-priority">ความสำคัญ</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card log-card">
+      <div class="card-heading">
+        <i class="ti ti-notebook" aria-hidden="true"></i>
+        <h2>บันทึกประจำเดือน</h2>
+      </div>
+      <div class="month-summary-header" id="monthSummaryHeader"></div>
+      <div class="log-modal-btn-wrap" id="logBtnWrap"></div>
+    </section>
+
+    <section class="card shift-summary-card">
+      <div class="card-heading">
+        <i class="ti ti-report-money" aria-hidden="true"></i>
+        <h2>สรุปค่าเวรรายเดือน</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="summary-table" id="monthlyHistoryTable">
+          <thead>
+            <tr>
+              <th>เดือน</th>
+              <th class="num">เวรเช้า</th>
+              <th class="num">เวรบ่าย</th>
+              <th class="num">รวมเวร</th>
+              <th class="num">ค่าเวร (บาท)</th>
+            </tr>
+          </thead>
+          <tbody id="monthlyHistoryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<!-- Floating action button: add special day -->
+<button id="addSpecialDayFab" class="fab" aria-label="กำหนดวันพิเศษ" title="กำหนดวันพิเศษ">
+  <i class="ti ti-flag-3" aria-hidden="true"></i>
+</button>
+
+<!-- Hover/long-press info tooltip -->
+<div id="dayTooltip" class="day-tooltip" role="tooltip"></div>
+
+<!-- Day detail modal -->
+<div id="dayModalOverlay" class="modal-overlay">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dayModalTitle">
+    <div class="modal-header">
+      <h3 id="dayModalTitle"></h3>
+      <button id="closeDayModal" class="icon-btn" aria-label="ปิด"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>
+
+    <div id="dayModalHolidayInfo" class="holiday-info" style="display:none;"></div>
+
+    <div class="modal-section">
+      <div class="modal-section-title">เวร</div>
+      <div class="shift-options" id="shiftOptions">
+        <button class="shift-btn" data-shift="none">ไม่มีเวร</button>
+        <button class="shift-btn" data-shift="morning">เวรเช้า</button>
+        <button class="shift-btn" data-shift="afternoon">เวรบ่าย</button>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-title-row">
+        <div class="modal-section-title">กำหนดการ / โน้ต / ความสำคัญ</div>
+        <button id="addAgendaItem" class="link-btn"><i class="ti ti-plus" aria-hidden="true"></i> เพิ่มรายการ</button>
+      </div>
+      <div id="agendaList" class="agenda-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Holiday info modal -->
+<div id="infoModalOverlay" class="modal-overlay">
+  <div class="modal-card modal-card-sm" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-header">
+      <h3 id="infoModalTitle"></h3>
+      <button id="closeInfoModal" class="icon-btn" aria-label="ปิด"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>
+    <p id="infoModalBody" class="holiday-desc"></p>
+  </div>
+</div>
+
+<!-- Special day modal (FAB target) -->
+<div id="specialDayOverlay" class="modal-overlay">
+  <div class="modal-card modal-card-sm" role="dialog" aria-modal="true" aria-labelledby="specialDayTitle">
+    <div class="modal-header">
+      <h3 id="specialDayTitle">กำหนดวันพิเศษ</h3>
+      <button id="closeSpecialDay" class="icon-btn" aria-label="ปิด"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="special-day-form">
+      <label class="field-label" for="specialDate">วันที่</label>
+      <input type="date" id="specialDate" class="special-day-date-input" aria-label="เลือกวันที่">
+      <label class="field-label" for="specialLabel">ชื่อวันพิเศษ</label>
+      <input type="text" id="specialLabel" placeholder="เช่น ลาพักร้อน, วันครบรอบ" aria-label="ชื่อวันพิเศษ">
+
+      <label class="field-label">สีประจำวัน</label>
+      <div class="color-swatch-row" id="specialColorRow"></div>
+
+      <button id="saveSpecialDay" class="btn-accent" style="margin-top: 14px; width: 100%; justify-content: center;">
+        <i class="ti ti-check" aria-hidden="true"></i> บันทึก
+      </button>
+    </div>
+    <div id="specialDayList" class="custom-holiday-list" style="margin-top: 16px;"></div>
+  </div>
+</div>
+
+<!-- Search modal -->
+<div id="searchOverlay" class="modal-overlay">
+  <div class="modal-card modal-card-sm" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="modal-header">
+      <h3 id="searchTitle">ค้นหา</h3>
+      <button id="closeSearch" class="icon-btn" aria-label="ปิด"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>
+    <input type="text" id="searchInput" class="search-input" placeholder="ค้นหาโน้ต, วันหยุด, กิจกรรม...">
+    <div id="searchResults" class="search-results"></div>
+  </div>
+</div>
+
+<!-- iOS-style scroll wheel time picker -->
+<div id="timePickerOverlay" class="modal-overlay">
+  <div class="modal-card modal-card-sm time-picker-card" role="dialog" aria-modal="true" aria-labelledby="timePickerTitle">
+    <div class="modal-header">
+      <h3 id="timePickerTitle">เลือกเวลา</h3>
+      <button id="closeTimePicker" class="icon-btn" aria-label="ปิด"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="time-picker-wheels">
+      <div class="time-wheel-col">
+        <div class="time-wheel" id="hourWheel"></div>
+      </div>
+      <div class="time-wheel-sep">:</div>
+      <div class="time-wheel-col">
+        <div class="time-wheel" id="minuteWheel"></div>
+      </div>
+      <div class="time-wheel-highlight" aria-hidden="true"></div>
+    </div>
+    <div class="time-picker-actions">
+      <button id="clearTimeBtn" class="link-btn">ไม่ระบุเวลา</button>
+      <button id="confirmTimeBtn" class="btn-accent">เลือก</button>
+    </div>
+  </div>
+</div>
+
+<!-- Help / how-to modal -->
+<div id="helpOverlay" class="modal-overlay">
+  <div class="modal-card modal-card-sm" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-header">
+      <h3 id="helpTitle"><i class="ti ti-info-circle" aria-hidden="true"></i> วิธีใช้งาน</h3>
+      <button id="closeHelp" class="icon-btn" aria-label="ปิด"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>
+    <ul class="help-list">
+      <li><strong>คลิก</strong>ที่วัน — สลับเวรเช้า / เวรบ่าย / ไม่มีเวร</li>
+      <li><strong>ดับเบิลคลิก</strong>ที่วัน — เปิดหน้ารายละเอียด เพิ่มโน้ต กำหนดการ และความสำคัญ</li>
+      <li><strong>ชี้เมาส์ค้าง</strong> (หรือกดค้างบนมือถือ) — ดูข้อมูลวันสำคัญ เวร และโน้ตทั้งหมดของวันนั้น</li>
+      <li><strong>ชี้ที่สภาพอากาศ</strong> — ดูพยากรณ์อากาศรายชั่วโมงของวันนี้</li>
+      <li><strong>ปุ่มธงลอย</strong> มุมขวาล่าง — กำหนดวันพิเศษ ตั้งชื่อและเลือกสีได้เอง</li>
+      <li>ข้อมูลทั้งหมดบันทึกอัตโนมัติในเบราว์เซอร์ของเครื่องนี้</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Weather modal -->
+<div id="weatherModalOverlay" class="modal-overlay">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="weatherModalTitle">
+    <div class="modal-header">
+      <h3 id="weatherModalTitle"><i class="ti ti-cloud" aria-hidden="true"></i> พยากรณ์อากาศวันนี้</h3>
+      <button id="closeWeatherModal" class="icon-btn" aria-label="ปิด"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>
+    <div id="weatherModalCurrent" class="weather-modal-current"></div>
+    <div id="weatherModalHourly" class="weather-hourly-row"></div>
+  </div>
+</div>
+
+<!-- Log detail modal -->
+<div id="logModalOverlay" class="modal-overlay">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="logModalTitle">
+    <div class="modal-header">
+      <h3 id="logModalTitle"></h3>
+      <button id="closeLogModal" class="icon-btn" aria-label="ปิด"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="table-scroll">
+      <table class="summary-table" id="logModalTable">
+        <thead>
+          <tr>
+            <th class="col-date">วันที่</th>
+            <th class="col-time">เวลา</th>
+            <th class="col-note">กิจกรรม / โน้ต</th>
+            <th class="col-extra">บันทึกเพิ่มเติม</th>
+          </tr>
+        </thead>
+        <tbody id="logModalBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="holidays.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
